@@ -1,5 +1,6 @@
 // App.jsx
 import {
+  FaExternalLinkAlt,
   FaLinkedin,
   FaFilePdf,
   FaEnvelope,
@@ -14,7 +15,7 @@ import {
   FaDatabase,
   FaMicrosoft,
 } from "react-icons/fa";
-import { SiR, SiSupabase, SiGooglecolab, SiTableau, SiHubspot } from "react-icons/si";
+import { SiDocker, SiJira, SiApachespark, SiApacheairflow, SiR, SiSupabase, SiGooglecolab, SiTableau, SiHubspot } from "react-icons/si";
 import { TbMathFunction } from "react-icons/tb";
 import { motion } from "framer-motion";
 
@@ -231,7 +232,7 @@ export default function App() {
 
   {/* Tools — same grid as above */}
   <motion.div
-    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-8 gap-y-6 justify-items-center"
+    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-8 gap-y-8 md:gap-y-10 justify-items-center"
     variants={stagger}
     initial="hidden"
     whileInView="visible"
@@ -293,6 +294,20 @@ export default function App() {
         <span className="text-xs md:text-sm font-medium">HubSpot</span>
       </motion.div>
     </Reveal>
+
+    {[
+      { Icon: SiDocker, label: "Docker", cls: "text-sky-500" },
+      { Icon: SiJira, label: "Jira", cls: "text-blue-600" },
+      { Icon: SiApachespark, label: "Apache Spark", cls: "text-orange-600" },
+      { Icon: SiApacheairflow, label: "Apache Airflow", cls: "text-teal-600" },
+    ].map(({ Icon, label, cls }) => (
+      <Reveal key={label}>
+        <motion.div className="flex flex-col items-center space-y-1 md:space-y-2" {...hoverPop}>
+          <Icon className={`text-3xl md:text-4xl ${cls}`} />
+          <span className="text-xs md:text-sm font-medium">{label}</span>
+        </motion.div>
+      </Reveal>
+    ))}
   </motion.div>
 </section>
 
@@ -311,6 +326,44 @@ export default function App() {
     </Reveal>
 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+      {/* Resolve */}
+      <Reveal>
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={{ type: "spring", stiffness: 250, damping: 18 }}
+          className="rounded-2xl p-6 md:p-7 bg-white/75 backdrop-blur border border-white/50 shadow-sm hover:shadow-lg"
+        >
+          <h3 className="text-lg md:text-xl font-semibold mb-3">
+            Resolve — Resolution Tracker
+          </h3>
+
+          <h4 className="text-sm md:text-base font-semibold">Summary</h4>
+          <p className="text-base md:text-lg text-gray-800 mb-2">
+            Built a web app that lets people set recurring goals, check off each day’s activities, and track progress over time.
+          </p>
+
+          <h4 className="text-sm md:text-base font-semibold">Methods</h4>
+          <p className="text-base md:text-lg text-gray-800 mb-2">
+            Used JavaScript and Node.js to turn custom schedules into a weekly check-in grid. A circular chart shows how many scheduled check-ins are complete.
+          </p>
+
+          <h4 className="text-sm md:text-base font-semibold">Impact</h4>
+          <p className="text-base md:text-lg text-gray-800 mb-2">
+            Users can spot missed check-ins at a glance, update past entries, and adjust their goals as their routines change.
+          </p>
+
+          <a
+            href="https://resolutionsproject.onrender.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-gray-800 hover:text-blue-600 transition-colors"
+          >
+            <FaExternalLinkAlt aria-hidden="true" />
+            <span className="text-base">Try Resolve</span>
+          </a>
+        </motion.div>
+      </Reveal>
+
       {/* Project 1 */}
       <Reveal>
         <motion.div
